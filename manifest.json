@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "block-javascript||images",
+  "version": "0",
+  "description": "Toggle JavaScript(Alt+J) & Images(Alt+I)",
+  "icons": {
+    "128": "128.png"
+  },
+  "commands": {
+    "0": {
+      "suggested_key": {
+        "default": "Alt+J"
+      },
+      "description": "Toggle JavaScript on/off"
+    },
+    "1": {
+      "suggested_key": {
+        "default": "Alt+I"
+      },
+      "description": "Toggle Images on/off"
+    }
+  },
+  "permissions": [
+    "contentSettings",
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "privacy",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "bg.js"
+  },
+  "action": {}
+}
