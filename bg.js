@@ -1,6 +1,6 @@
 {
   onunhandledrejection = e => e.preventDefault(runtime.onExtensionLoaded.dispatch());
-  let { action, commands, contentSettings, declarativeNetRequest, privacy, runtime, tabs, webRequest } = chrome;
+  let { commands, contentSettings, declarativeNetRequest, privacy, runtime, tabs, webRequest } = chrome;
   let { images, javascript } = contentSettings;
   let tabIds;
   let f = (flag, tabOrReq) => {
@@ -100,7 +100,6 @@
     ));
     return (tabIds ??= []).push($1 = tabOrReq.tabId);
   }
-  action.onClicked.addListener(tab => f(1, tab));
   commands.onCommand.addListener(f);
   declarativeNetRequest.onRuleMatchedDebug.addListener(({ rule, request }) =>
     rule.ruleId === 1 &&
